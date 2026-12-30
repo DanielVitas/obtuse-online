@@ -50,4 +50,14 @@ public class HealthBar extends BasicObject {
     public void create(float x, float y) {
         create(x, y, getWidth(), getHeight());
     }
+
+    /**
+     * Health bars are drawn after (on top of) every fighter. Sorted by their own height like the fighters,
+     * a bar was hidden whenever a fighter standing higher up the screen was tall enough to reach it, e.g. a
+     * Smiling Demon summoned into the top slot over the bar of the one below.
+     */
+    @Override
+    public float getZ() {
+        return -100000f + getY();
+    }
 }

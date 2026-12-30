@@ -104,6 +104,10 @@ public abstract class MyScreen implements Screen {
     public abstract void create();
     protected abstract void loop();
 
+    /** Called in render() right after stage number index has been drawn; a screen can draw something over it. */
+    protected void afterStageDrawn(int index) {
+    }
+
     @Override
     public void show() {
         // Re-measure against the current surface whenever this screen becomes active. libGDX also
@@ -168,6 +172,7 @@ public abstract class MyScreen implements Screen {
             finally {
                 try { if (batch.isDrawing()) batch.end(); } catch (Throwable e) {e.printStackTrace();}
             }
+            afterStageDrawn(i);
         }
         loop();
     }
