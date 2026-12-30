@@ -86,8 +86,11 @@ public class DefaultInfoStage extends GameStage {
         name.setWidth(w(0.2f));
         name.setWrap(true);
         name.setAlignment(Align.top);
-        name.setPosition(button.getX() / cameraWidth * w(1) + button.getWidth() / 2 / cameraWidth * w(1) - name.getWidth() / 2,
-                button.getY() / cameraWidth * ratio * h(1) - name.getHeight() - h(0.01f));
+        // The same gap as in labelAbove, so a name under an item is as far from it as a name over an item.
+        float unit = w(1) / cameraWidth;
+        float gap = 0.25f * button.getHeight();
+        name.setPosition((button.getX() + button.getWidth() / 2) * unit - name.getWidth() / 2,
+                (button.getY() - gap) * unit - name.getHeight());
         add(name);
     }
 
