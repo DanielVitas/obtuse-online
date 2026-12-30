@@ -71,8 +71,13 @@ public class DefaultInfoStage extends GameStage {
         name.setWidth(w(0.2f));
 
         name.setAlignment(Align.bottom);
-        name.setPosition(button.getX() / cameraWidth * w(1) + button.getWidth() / 2 / cameraWidth * w(1) - name.getWidth() / 2,
-                button.getY() / cameraWidth * ratio * h(1) + button.getHeight() / cameraWidth * h(1) + h(0.05f));
+        // One world unit is w(1) / cameraWidth screen pixels, both across and up, whatever the size and shape
+        // of the screen. (The old formula left the ratio out of the item's height and added a fixed share of
+        // the screen height, so on a wide screen the name sat on top of the item.)
+        float unit = w(1) / cameraWidth;
+        float gap = 0.25f * button.getHeight();   // space between the item and its name, in world units
+        name.setPosition((button.getX() + button.getWidth() / 2) * unit - name.getWidth() / 2,
+                (button.getY() + button.getHeight() + gap) * unit);
         add(name);
     }
 
