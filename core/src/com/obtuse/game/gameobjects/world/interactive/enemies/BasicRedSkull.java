@@ -15,6 +15,7 @@ public class BasicRedSkull extends WorldEnemy {
         fight.add(new RedSkull());
         fight.add(new Skeleton());
         fight.musicName = "marschnerDerVampyr";
-        fight.rewards.add(new StealOrb(), new Shield());
+        // A choice is either all abilities or all items, never mixed: the Shield moved to the chest below Death.
+        fight.rewards.add(new StealOrb(), new com.obtuse.game.gameobjects.items.abilityorbs.DummyOrb());
     }
 }
