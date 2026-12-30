@@ -77,13 +77,13 @@ public class Stage1 extends WorldStage {
         add(chest4);
 
         add(new Uros(2, 2));
-        // Items with no other source (not in a chest above, not a fight reward, not equipped at the start):
-        // one chest each, in a column to the right of the enemy line, out of sight from the house.
-        com.obtuse.game.gameobjects.items.Item[] extra = {new DivineOrb(), new HealthPotion()};
-        for (int i = 0; i < extra.length; i++) {
-            WoodenChest extraChest = new WoodenChest(14, 8.75f - 1.5f * i);
-            extraChest.add(extra[i]);
-            add(extraChest);
-        }
+        // Two chests below Death (the Reaper stands at x 10..12, y 8..10), out of sight from the house.
+        // The Divine Orb and the Health Potion have no other source; the other two repeat fight rewards.
+        WoodenChest divineChest = new WoodenChest(10.5f, 6.25f);
+        divineChest.add(new DivineOrb());
+        add(divineChest);
+        WoodenChest threeChest = new WoodenChest(10.5f, 4.75f);
+        threeChest.add(new HealthPotion(), new ThunderstrikeOrb(), new GuardOrb());
+        add(threeChest);
     }
 }
