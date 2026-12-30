@@ -80,10 +80,12 @@ public class Stage1 extends WorldStage {
         // Two chests below Death (the Reaper stands at x 10..12, y 8..10), out of sight from the house.
         // Each chest offers only items (a choice is never a mix of items and abilities). The Divine Orb, the
         // Health Potion and the Shield have no other source; the Blood Chalice repeats Death's reward.
-        WoodenChest divineChest = new WoodenChest(10.5f, 6.25f);
+        // The top of the upper chest is level with the top of the house (y = 5); a chest is 11/16 high.
+        float chestTop = 5 - 11f / 16;
+        WoodenChest divineChest = new WoodenChest(10.5f, chestTop - 1.5f);
         divineChest.add(new DivineOrb());
         add(divineChest);
-        WoodenChest threeChest = new WoodenChest(10.5f, 4.75f);
+        WoodenChest threeChest = new WoodenChest(10.5f, chestTop);
         threeChest.add(new HealthPotion(), new Shield(), new BloodChalice());
         add(threeChest);
     }
