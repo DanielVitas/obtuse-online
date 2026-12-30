@@ -19,6 +19,11 @@ public class UpFiller extends WorldObject {
     }
 
     @Override
+    protected boolean outlined() {
+        return false;
+    }
+
+    @Override
     public float getZ() {
         return (float) -pow(10, 6);
     }

@@ -15,6 +15,7 @@ public class BasicDemonCat extends WorldEnemy {
         fight.add(new CheshireCat());
         fight.add(new CheshireCat());
         fight.musicName = "verdiDiesIrae";
-        fight.rewards.add(new BloodSacrificeOrb());
+        // Blood Sacrifice is the Demon's reward (and its only one); this later fight offers two others.
+        fight.rewards.add(new com.obtuse.game.gameobjects.items.abilityorbs.ThunderstrikeOrb(), new com.obtuse.game.gameobjects.items.abilityorbs.EchoOrb());
     }
 }

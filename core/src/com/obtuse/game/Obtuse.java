@@ -49,7 +49,8 @@ public class Obtuse extends Game {
 		Party.party.add(new Wizard());
 		Party.party.add(new MageKnight());
 
-		com.obtuse.game.gameobjects.items.Inventory.giveAllItems();
+		// The inventory starts empty: items come from the heroes' starting equipment, chests and fights.
+		// (Inventory.giveAllItems() is still there for testing.)
 
 		changeScreen("WorldScreen");
 	}

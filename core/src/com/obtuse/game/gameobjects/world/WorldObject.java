@@ -55,6 +55,34 @@ public abstract class WorldObject extends BasicObject {
         return super.remove();
     }
 
+    /**
+     * Whether this object gets a thin black outline, so that it stands out from the floor and the grass.
+     * Walls and the door, which are part of the house itself, switch it off.
+     */
+    protected boolean outlined() {
+        return true;
+    }
+
+    /** Width of the outline in world units: a quarter of one pixel of the art (which is 16 pixels per unit). */
+    private static final float OUTLINE = 1f / 64;
+    private static final float[] OUTLINE_X = {-1, 0, 1, -1, 1, -1, 0, 1};
+    private static final float[] OUTLINE_Y = {-1, -1, -1, 0, 0, 1, 1, 1};
+
+    @Override
+    public void draw(com.badlogic.gdx.graphics.g2d.Batch batch, float parentAlpha) {
+        if (outlined()) {
+            // The outline is the object's own picture drawn in black, shifted a little in eight directions.
+            float packed = batch.getPackedColor();
+            batch.setColor(0, 0, 0, 1);
+            for (int i = 0; i < OUTLINE_X.length; i++)
+                for (com.obtuse.game.animations.AnimationDrawable animationDrawable : currentlyDisplayed)
+                    animationDrawable.draw(batch, getX() + OUTLINE_X[i] * OUTLINE, getY() + OUTLINE_Y[i] * OUTLINE,
+                            getWidth(), getHeight());
+            batch.setPackedColor(packed);
+        }
+        super.draw(batch, parentAlpha);
+    }
+
     @Override
     public void setRotation(float radians) {
         float degrees = radians * MathUtils.radiansToDegrees;

@@ -18,6 +18,11 @@ public class Door extends WorldInteractive {
     }
 
     @Override
+    protected boolean outlined() {
+        return false;
+    }
+
+    @Override
     public boolean interact() {
         if (!opened) {
             SoundPlayer.play("world/misc/woodenDoorOpening");

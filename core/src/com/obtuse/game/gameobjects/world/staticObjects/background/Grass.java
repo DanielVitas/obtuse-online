@@ -28,4 +28,10 @@ public class Grass extends Background {
         image.setSize(width, height);
         add(image, 0, 0);
     }
+
+    /** Under everything, the floor of the house included. */
+    @Override
+    public float getZ() {
+        return 2 * super.getZ();
+    }
 }

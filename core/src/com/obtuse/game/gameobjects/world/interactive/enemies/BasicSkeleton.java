@@ -13,6 +13,7 @@ public class BasicSkeleton extends WorldEnemy {
         fight.add(new Skeleton());
         fight.add(new Skeleton());
         fight.musicName = "bachToccataAndFugue";
-        fight.rewards.add(new DuelOrb(), new SpeedSwitchOrb(), new GuardOrb());
+        // No reward is offered by two fights: Guard is the Huge Slime's, so the third choice here is Reverse.
+        fight.rewards.add(new DuelOrb(), new SpeedSwitchOrb(), new com.obtuse.game.gameobjects.items.abilityorbs.ReverseOrb());
     }
 }

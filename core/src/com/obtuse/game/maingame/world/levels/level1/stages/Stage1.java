@@ -24,7 +24,7 @@ public class Stage1 extends WorldStage {
 
     public Stage1(Stage stage) {
         super(0,0,0,10,10, stage);
-        addEnemy(new BasicHugeSlime(-2, 8));
+        addEnemy(new BasicHugeSlime(-3, 8));
         addEnemy(new BasicSkeleton(0, 8));
         addEnemy(new BasicRedSkull(2,8));
         addEnemy(new BasicDemon(4,8));
@@ -39,6 +39,8 @@ public class Stage1 extends WorldStage {
 
     @Override
     protected void createEnvironment() {
+        // Grass everywhere outside the house (the house's floor and walls are drawn over it).
+        add(new com.obtuse.game.gameobjects.world.staticObjects.background.Grass(-40, -40, 100, 100));
         add(new Floor(-2, -2, 5, 5));
         add(new Wall(-2,3));
         add(new UpFiller(0,4));
@@ -75,5 +77,13 @@ public class Stage1 extends WorldStage {
         add(chest4);
 
         add(new Uros(2, 2));
+        // Items with no other source (not in a chest above, not a fight reward, not equipped at the start):
+        // one chest each, in a column to the right of the enemy line, out of sight from the house.
+        com.obtuse.game.gameobjects.items.Item[] extra = {new DivineOrb(), new HealthPotion()};
+        for (int i = 0; i < extra.length; i++) {
+            WoodenChest extraChest = new WoodenChest(14, 8.75f - 1.5f * i);
+            extraChest.add(extra[i]);
+            add(extraChest);
+        }
     }
 }

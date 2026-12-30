@@ -16,7 +16,10 @@ public class MageKnight extends Hero {
         /*BloodSacrificeOrb bs = new BloodSacrificeOrb();
         ((BloodSacrifice) bs.ability).damage = 3;
         abilityOrbs.add(bs);*/
-        abilityOrbs.add(new PoisonOrb());
+        // Equipped from the start (the inventory itself starts empty).
+        abilityOrbs.add(new com.obtuse.game.gameobjects.items.abilityorbs.BurningGroundOrb(),
+                new com.obtuse.game.gameobjects.items.abilityorbs.FlamingSwordOrb());
+        equipment.add(new com.obtuse.game.gameobjects.items.equipment.SummoningHorn());
         //equipment.add(new DivineOrb(), new Shield());
         originalHP = 4;
         originalSpeed = 1;
